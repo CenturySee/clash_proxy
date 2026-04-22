@@ -1,0 +1,46 @@
+services:
+  shadowsocks:
+    image: ghcr.io/shadowsocks/ssserver-rust:latest
+    container_name: shadowsocks
+    restart: unless-stopped
+    ports:
+      - "18388:8388/tcp"
+      - "18388:8388/udp"
+    environment:
+      SS_PASSWORD: ${SS_PASSWORD}
+    volumes:
+      - ./shadowsocks:/work
+    entrypoint: ["/bin/sh", "/work/entrypoint.sh"]
+
+  hysteria2:
+    build:
+      context: ./hysteria2
+      dockerfile: Dockerfile
+    image: local/hysteria-with-openssl:latest
+    container_name: hysteria2
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      HY2_PASSWORD: ${HY2_PASSWORD}
+      HY2_CERT_SUBJECT: ${HY2_CERT_SUBJECT:-bing.com}
+    volumes:
+      - ./hysteria2:/etc/hysteria
+    entrypoint: ["/bin/sh", "/etc/hysteria/entrypoint.sh"]
+
+  xray-vless:
+    build: ./xray-vless
+    image: local/xray-vless:latest
+    container_name: xray-vless
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      VLESS_PORT: ${VLESS_PORT:-443}
+      VLESS_REALITY_SERVER: ${VLESS_REALITY_SERVER:-www.cloudflare.com}
+      VLESS_REALITY_SNI: ${VLESS_REALITY_SNI:-www.cloudflare.com}
+      VLESS_UUID: ${VLESS_UUID}
+      VLESS_PRIVATE_KEY: ${VLESS_PRIVATE_KEY}
+      VLESS_PUBLIC_KEY: ${VLESS_PUBLIC_KEY}
+      VLESS_SHORT_ID: ${VLESS_SHORT_ID:-6ba85179e30d4fc2}
+    volumes:
+      - ./xray-vless:/etc/xray
+    entrypoint: ["/bin/sh", "/etc/xray/entrypoint.sh"]

@@ -1,0 +1,22 @@
+.env
+sub.txt
+
+# Generated runtime configs
+shadowsocks/config.json
+hysteria2/server.yaml
+xray-vless/config.json
+xray-vless/runtime.env
+
+# Local certificates and private keys
+hysteria2/cert.pem
+hysteria2/key.pem
+*.pem
+*.key
+*.crt
+*.cer
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
