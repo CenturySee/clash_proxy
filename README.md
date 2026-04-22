@@ -1,5 +1,7 @@
 # Clash Proxy
 
+[中文文档](README.zh-CN.md)
+
 Docker Compose setup for running Shadowsocks, Hysteria2, and Xray VLESS Reality on a server.
 
 ## Features
